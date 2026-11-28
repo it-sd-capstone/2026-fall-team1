@@ -18,14 +18,17 @@ public class Enemy : Character
     protected Vector3 SpawnLocation;
     private GameObject aggroSphere;
     protected bool chasePlayer;
+    protected bool touchingPlayer;
     protected float attackTime;
     protected float turnSpeed;
     protected float returnToSpawnTimer;
     protected bool returnToSpawn;
+    protected int attackDamage = 5;
 
     protected override void Awake()
     {
         chasePlayer = false;
+        touchingPlayer = false;
         attackTime = 0;
         turnSpeed = 180f;
         returnToSpawnTimer = 0;
@@ -40,15 +43,29 @@ public class Enemy : Character
         }
     }
 
-    public void OnTriggerEnter(Collider other)
+    public void OnAggroEnter(Collider playerCollider)
     {
         chasePlayer = true;
     }
 
-    public void OnTriggerExit(Collider other)
-    { 
+    public void onAggroExit(Collider playerCollidere)
+    {
         chasePlayer = false;
         returnToSpawnTimer = returnToSpawnDelay;
+    }
+
+    public void onContactEnter(Collider playerCollider)
+    {
+        touchingPlayer = true;
+        if ( playerCharacter.GetComponent<Player>())
+        {
+            playerCharacter.GetComponent<Player>().AdjustHealth(attackDamage);
+        }
+    }
+
+    public void onContactExit(Collider playerCollider)
+    {
+        touchingPlayer = false;
     }
 
     public void ReturnToSpawn()
@@ -68,8 +85,8 @@ public class Enemy : Character
     }
     public void patrol() { }
 
-    public void OnDrawGizmosSelected()
-    {
-        Gizmos.DrawWireSphere(this.transform.position, aggroRange);
-    }
+    //public void OnDrawGizmosSelected()
+    //{
+    //    Gizmos.DrawWireSphere(this.transform.position, aggroRange);
+    //}
 }

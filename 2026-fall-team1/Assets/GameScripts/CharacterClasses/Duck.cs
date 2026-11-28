@@ -11,13 +11,26 @@ public class Duck : Enemy
     private GameObject ground;
     [SerializeField]
     private float attackRange = 2.5f;
+    [SerializeField]
+    private float attackSize = 1f;
+    [SerializeField]
+    private LayerMask playerLayer;
     private bool attacking;
+    private Collider[] hitPlayer;
+    private bool playerHit;
+    private Transform attackPoint;
+    private int attackDamage = 5;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     protected override void Awake()
     {
         attacking = false;
         base.Awake();
+        hitPlayer = null;
+        playerHit = false;
+        attackPoint = transform.Find("AttackPoint");
+        if (attackPoint != null)
+        { Debug.Log("Duck AttackPoint found"); }
     }
 
     // Update is called once per frame
@@ -25,7 +38,7 @@ public class Duck : Enemy
     {
         if (!attacking)
         {
-            if (chasePlayer)
+            if (chasePlayer && !touchingPlayer)
             {
                 Chase();
             }
@@ -39,6 +52,7 @@ public class Duck : Enemy
         } else
         {
             AttackTimerUpdate();
+
         }
     }
 
@@ -53,9 +67,9 @@ public class Duck : Enemy
         }
         else if (lookDirection != Vector3.zero)
         {
-            Quaternion targetRotation = Quaternion.LookRotation(playerLocation, Vector3.up);
-            //transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, turnSpeed * Time.deltaTime
-            transform.rotation = targetRotation;
+            
+            Quaternion targetRotation = Quaternion.LookRotation(lookDirection);
+            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, turnSpeed*Time.deltaTime);
             playerLocation = new Vector3(playerLocation.x, (playerLocation.y + flyHeight), playerLocation.z);
             transform.position = Vector3.MoveTowards(transform.position, playerLocation, speed * Time.deltaTime);
             
@@ -66,7 +80,6 @@ public class Duck : Enemy
     {
         attacking=true;
         attackTime = attackDelay;
-        float attackStartup = .5f;
         float launchForce = 10f;
         Debug.Log("Attack Started");
 
@@ -79,19 +92,6 @@ public class Duck : Enemy
         Vector3 targetDirection = (playerCharacter.transform.position - transform.position).normalized;
         Vector3 launchVector = (targetDirection * launchForce);
         rb.AddForce(launchVector, ForceMode.Impulse);
-
-        //Vector3 targetPlayer = playerCharacter.transform.position;
-        //Quaternion targetRotation = Quaternion.LookRotation(targetPlayer, Vector3.up);
-        //transform.rotation = targetRotation;
-        ////yield return new WaitForSeconds(attackStartup);
-        //transform.position = Vector3.MoveTowards(transform.position, targetPlayer, speed * 2 * Time.deltaTime);
-
-        // Fly back up
-
-        //yield return new WaitForSeconds(attackStartup);
-        //targetRotation = Quaternion.LookRotation(-targetPlayer, Vector3.up);
-        //transform.rotation = targetRotation;
-        //transform.position = Vector3.MoveTowards(transform.position, -targetPlayer, speed * Time.deltaTime);
 
     }
 
@@ -106,9 +106,21 @@ public class Duck : Enemy
         if (attackTime <= 0)
         {
             attacking = false;
+            playerHit = false;
+            hitPlayer = null;
             Debug.Log("Attack Finished");
+        } 
+    }
+
+    public void CheckForHitPlayer(Collider other)
+    {
+        if (!playerHit && other.GetComponent<Player>())
+        {
+            playerHit = true;
+            other.GetComponent<Player>().AdjustHealth(attackDamage);
         }
     }
+
 
     public void ReturnToSpawnTimerUpdate()
     {
@@ -117,6 +129,12 @@ public class Duck : Enemy
         {
             returnToSpawn = true;
         }
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        if (attackPoint == null) return;
+        Gizmos.DrawWireSphere(attackPoint.position, attackSize);
     }
 
     public void swim() { }
