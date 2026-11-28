@@ -12,25 +12,14 @@ public class Duck : Enemy
     [SerializeField]
     private float attackRange = 2.5f;
     [SerializeField]
-    private float attackSize = 1f;
-    [SerializeField]
     private LayerMask playerLayer;
     private bool attacking;
-    private Collider[] hitPlayer;
-    private bool playerHit;
-    private Transform attackPoint;
-    private int attackDamage = 5;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     protected override void Awake()
     {
         attacking = false;
         base.Awake();
-        hitPlayer = null;
-        playerHit = false;
-        attackPoint = transform.Find("AttackPoint");
-        if (attackPoint != null)
-        { Debug.Log("Duck AttackPoint found"); }
     }
 
     // Update is called once per frame
@@ -48,6 +37,9 @@ public class Duck : Enemy
             } else if (returnToSpawn)
             {
                 ReturnToSpawn();
+            } else if (onPatrol)
+            {
+                Patrol();
             }
         } else
         {
@@ -55,6 +47,7 @@ public class Duck : Enemy
 
         }
     }
+
 
     public void Chase()
     {
@@ -90,6 +83,7 @@ public class Duck : Enemy
         Rigidbody rb = GetComponent<Rigidbody>();
         rb.linearVelocity = Vector3.zero;
         Vector3 targetDirection = (playerCharacter.transform.position - transform.position).normalized;
+        transform.rotation = Quaternion.LookRotation(targetDirection, Vector3.up);
         Vector3 launchVector = (targetDirection * launchForce);
         rb.AddForce(launchVector, ForceMode.Impulse);
 
@@ -102,23 +96,13 @@ public class Duck : Enemy
         {
             Rigidbody rb = GetComponent<Rigidbody>();
             rb.linearVelocity = Vector3.zero;
+            rb.angularVelocity = Vector3.zero;
         }
         if (attackTime <= 0)
         {
             attacking = false;
-            playerHit = false;
-            hitPlayer = null;
             Debug.Log("Attack Finished");
         } 
-    }
-
-    public void CheckForHitPlayer(Collider other)
-    {
-        if (!playerHit && other.GetComponent<Player>())
-        {
-            playerHit = true;
-            other.GetComponent<Player>().AdjustHealth(attackDamage);
-        }
     }
 
 
@@ -129,12 +113,6 @@ public class Duck : Enemy
         {
             returnToSpawn = true;
         }
-    }
-
-    private void OnDrawGizmosSelected()
-    {
-        if (attackPoint == null) return;
-        Gizmos.DrawWireSphere(attackPoint.position, attackSize);
     }
 
     public void swim() { }

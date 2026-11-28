@@ -7,37 +7,47 @@ public class Enemy : Character
     [SerializeField]
     private int aggroRange;
     [SerializeField]
-    string patrolPath;
+    Transform[] patrolPath;
     [SerializeField]
     public GameObject playerCharacter;
     [SerializeField]
     public float attackDelay = 5f;
     [SerializeField]
     public float returnToSpawnDelay = 5f;
-    // Pickup[] dropTable
+    // Home location 
     protected Vector3 SpawnLocation;
     private GameObject aggroSphere;
+    // Chasing and Attacking
     protected bool chasePlayer;
     protected bool touchingPlayer;
     protected float attackTime;
     protected float turnSpeed;
+    protected int attackDamage = 5;
+    // Returning Home after attacking
     protected float returnToSpawnTimer;
     protected bool returnToSpawn;
-    protected int attackDamage = 5;
+    protected bool onPatrol;
+    // Patrol
+    protected float waitTime = 1f;
+    protected int currentIndex;
+    private float waitTimer;
+    
 
     protected override void Awake()
     {
         chasePlayer = false;
         touchingPlayer = false;
-        attackTime = 0;
-        turnSpeed = 180f;
-        returnToSpawnTimer = 0;
+        attackTime = 0f;
+        turnSpeed = 10f;
+        returnToSpawnTimer = 0f;
         returnToSpawn = false;
+        onPatrol = true;
+        currentIndex = 0;
+        waitTimer = 0f;
         SpawnLocation = new Vector3(transform.position.x, transform.position.y, transform.position.z);
         Transform aggroTransform = transform.Find("Aggro");
-        if ( aggroTransform != null )
+        if (aggroTransform != null)
         {
-            Debug.Log("Aggro Transform found");
             aggroSphere = aggroTransform.gameObject;
             aggroSphere.transform.localScale *= aggroRange;
         }
@@ -45,6 +55,7 @@ public class Enemy : Character
 
     public void OnAggroEnter(Collider playerCollider)
     {
+        onPatrol = false;
         chasePlayer = true;
     }
 
@@ -77,16 +88,43 @@ public class Enemy : Character
             transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, turnSpeed * Time.deltaTime);
             transform.position = Vector3.MoveTowards(transform.position, SpawnLocation, speed * Time.deltaTime);
         }
+        if (transform.position == SpawnLocation) 
+        { 
+            returnToSpawn = false;
+            onPatrol = true;
+            Debug.Log("Enemy made it home");
+        }
     }
 
     public override void Die() 
     {
         Destroy(gameObject);
     }
-    public void patrol() { }
+    public void Patrol() 
+    {
+        if (patrolPath.Length == 0) { return; }
 
-    //public void OnDrawGizmosSelected()
-    //{
-    //    Gizmos.DrawWireSphere(this.transform.position, aggroRange);
-    //}
+        Transform target = patrolPath[currentIndex];
+
+        // move toward the target waypoint
+        Vector3 lookDirection = target.position - transform.position;
+        if (lookDirection != Vector3.zero)
+        {
+            Quaternion targetRotation = Quaternion.LookRotation(lookDirection);
+            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, turnSpeed * Time.deltaTime);
+        }
+        transform.position = Vector3.MoveTowards( transform.position, target.position, speed * Time.deltaTime);
+
+        // Check if at the waypoint
+        if (Vector3.Distance(transform.position, target.position) < 0.1f)
+        {
+            waitTimer += Time.deltaTime;
+            if (waitTimer >= waitTime)
+            {
+                currentIndex = (currentIndex +1) % patrolPath.Length;
+                waitTimer = 0f;
+            }
+        }
+    }
+
 }
