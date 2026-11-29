@@ -51,6 +51,7 @@ public class Enemy : Character
             aggroSphere = aggroTransform.gameObject;
             aggroSphere.transform.localScale *= aggroRange;
         }
+        base.Awake();
     }
 
     public void OnAggroEnter(Collider playerCollider)
