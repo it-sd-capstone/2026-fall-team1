@@ -19,6 +19,8 @@ public class Sword : MonoBehaviour
     private float attackDelay = 2f;
     [SerializeField]
     private Transform cameraTransform;
+    [SerializeField]
+    private Animator animator;
     //[SerializeField]
     //private Transform weaponTransform;
 
@@ -100,6 +102,7 @@ public class Sword : MonoBehaviour
         I think attacking will actually be easier once we figure out the animation, we can have the hitbox stay active during the entire animation
         that way attacking in different directions will be more intuitive
         */
+        animator.SetTrigger("AttackTrigger");
 
         // Detect Enemies in range
         Collider[] hitEnemies = Physics.OverlapSphere(attackPoint.position, attackRange, enemyLayers);
