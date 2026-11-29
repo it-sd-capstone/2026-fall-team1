@@ -106,14 +106,14 @@ public class Duck : Enemy
     }
 
 
-    public void ReturnToSpawnTimerUpdate()
-    {
-        returnToSpawnTimer -= Time.deltaTime;
-        if (returnToSpawnTimer <= 0)
-        {
-            returnToSpawn = true;
-        }
-    }
+    //public void ReturnToSpawnTimerUpdate()
+    //{
+    //    returnToSpawnTimer -= Time.deltaTime;
+    //    if (returnToSpawnTimer <= 0)
+    //    {
+    //        returnToSpawn = true;
+    //    }
+    //}
 
     public void swim() { }
     public void fly() { }

@@ -128,4 +128,12 @@ public class Enemy : Character
         }
     }
 
+    public void ReturnToSpawnTimerUpdate()
+    {
+        returnToSpawnTimer -= Time.deltaTime;
+        if (returnToSpawnTimer <= 0)
+        {
+            returnToSpawn = true;
+        }
+    }
 }
