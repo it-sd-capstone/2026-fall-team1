@@ -16,8 +16,10 @@ public class KillButton : Enemy
         //Kill if below 0 health
         if (buttonHealth <= 0)
         {
-            killTarget.Die();
+            killTarget.GetComponent<Enemy>().Die();
         }
+        gameObject.SetActive(false);
+
     }
 
 }
