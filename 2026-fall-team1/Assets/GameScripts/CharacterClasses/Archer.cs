@@ -4,120 +4,62 @@ using UnityEngine;
 
 public class Archer : Enemy
 {
+    [Header("Targeting")]
+    //public Transform player;
+    public float attackRange = 15f;
+    public float rotationSpeed = 5f;
 
-    [SerializeField]
-    private int flyHeight;
-    [SerializeField]
-    private GameObject ground;
-    [SerializeField]
-    private float attackRange = 2.5f;
-    [SerializeField]
-    private LayerMask playerLayer;
-    private bool attacking;
+    [Header("Shooting")]
+    public GameObject arrowPrefab;
+    public Transform firePoint; // An empty child object placed at the barrel/hand
+    //public float fireRate = 1.5f; // Shots per second
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    protected override void Awake()
-    {
-        attacking = false;
-        base.Awake();
-    }
+    public float distanceToPlayer;
+    private float nextFireTime = 0f;
 
-    // Update is called once per frame
     void Update()
     {
-        if (!attacking)
-        {
-            if (chasePlayer && !touchingPlayer)
-            {
-                Chase();
-            }
-            else if (returnToSpawnTimer > 0)
-            {
-                ReturnToSpawnTimerUpdate();
-            }
-            else if (returnToSpawn)
-            {
-                ReturnToSpawn();
-            }
-            else if (onPatrol)
-            {
-                Patrol();
-            }
-        }
-        else
-        {
-            AttackTimerUpdate();
+        if (playerCharacter == null) return;
 
+        distanceToPlayer = Vector3.Distance(transform.position, playerCharacter.transform.position);
+
+        if (distanceToPlayer <= attackRange)
+        {
+            FacePlayer();
+
+            if (Time.time >= nextFireTime)
+            {
+                Shoot();
+                nextFireTime = Time.time + (1f * attackDelay);
+            }
         }
     }
 
-
-    public void Chase()
+    void FacePlayer()
     {
-        Vector3 playerLocation = playerCharacter.transform.position;
-        Vector3 lookDirection = (playerLocation - transform.position);
-        if (Vector3.Distance(transform.position, playerLocation) < attackRange)
-        {
-            Debug.Log("attack called");
-            Attack();
-        }
-        else if (lookDirection != Vector3.zero)
-        {
+        Vector3 direction = (playerCharacter.transform.position - transform.position).normalized;
+        // Keep the enemy upright (ignore Y-axis tilting)
+        direction.y = 0;
 
-            Quaternion targetRotation = Quaternion.LookRotation(lookDirection);
-            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, turnSpeed * Time.deltaTime);
-            playerLocation = new Vector3(playerLocation.x, (playerLocation.y + flyHeight), playerLocation.z);
-            transform.position = Vector3.MoveTowards(transform.position, playerLocation, speed * Time.deltaTime);
-
+        if (direction != Vector3.zero)
+        {
+            Quaternion lookRotation = Quaternion.LookRotation(direction);
+            transform.rotation = Quaternion.Slerp(transform.rotation, lookRotation, Time.deltaTime * rotationSpeed);
         }
     }
 
-    public void Attack()
+    void Shoot()
     {
-        attacking = true;
-        attackTime = attackDelay;
-        float launchForce = 10f;
-        Debug.Log("Attack Started");
+        // Aim the firePoint directly at the player (including height differences)
+        firePoint.LookAt(playerCharacter.transform.position);
 
-        // Play attack animation
+        // Spawn the projectile
+        GameObject arrow = Instantiate(arrowPrefab, firePoint.position, firePoint.rotation);
 
-        // Perform attack movement
-
-        Rigidbody rb = GetComponent<Rigidbody>();
-        rb.linearVelocity = Vector3.zero;
-        Vector3 targetDirection = (playerCharacter.transform.position - transform.position).normalized;
-        transform.rotation = Quaternion.LookRotation(targetDirection, Vector3.up);
-        Vector3 launchVector = (targetDirection * launchForce);
-        rb.AddForce(launchVector, ForceMode.Impulse);
-
-    }
-
-    public void AttackTimerUpdate()
-    {
-        attackTime -= Time.deltaTime;
-        if (attackTime <= attackDelay / 2)
+        if (arrow.TryGetComponent<Rigidbody>(out Rigidbody rb))
         {
-            Rigidbody rb = GetComponent<Rigidbody>();
-            rb.linearVelocity = Vector3.zero;
-            rb.angularVelocity = Vector3.zero;
-        }
-        if (attackTime <= 0)
-        {
-            attacking = false;
-            Debug.Log("Attack Finished");
+            rb.AddForce(firePoint.forward * distanceToPlayer * 4, ForceMode.Impulse);
         }
     }
-
-
-    //public void ReturnToSpawnTimerUpdate()
-    //{
-    //    returnToSpawnTimer -= Time.deltaTime;
-    //    if (returnToSpawnTimer <= 0)
-    //    {
-    //        returnToSpawn = true;
-    //    }
-    //}
-
-    public void swim() { }
-    public void fly() { }
 }
+

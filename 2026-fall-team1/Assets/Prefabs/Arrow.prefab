@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 4740371484718237502}
   - component: {fileID: 4779224659567833165}
   - component: {fileID: 5098368894509351961}
+  - component: {fileID: 4767162688810087701}
   m_Layer: 0
   m_Name: Arrow
   m_TagString: Untagged
@@ -46,7 +47,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09c39a3f6f042844ab1ed2b2d8ca4ce9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  lifeTime: 15
+  lifeTime: 3
 --- !u!54 &5098368894509351961
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -74,6 +75,27 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!65 &4767162688810087701
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5126511650296723341}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.1238125, y: 0.07184905, z: 0.25141865}
+  m_Center: {x: -0.000033318996, y: 0.022775687, z: 0.32471475}
 --- !u!1001 &2159188149296925698
 PrefabInstance:
   m_ObjectHideFlags: 0
