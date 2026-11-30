@@ -114,6 +114,7 @@ MonoBehaviour:
   attackDamage: 5
   attackDelay: 0.5
   cameraTransform: {fileID: 0}
+  animator: {fileID: 0}
 --- !u!1 &7018178200078080397
 GameObject:
   m_ObjectHideFlags: 0
@@ -126,7 +127,7 @@ GameObject:
   - component: {fileID: 1414607983545308863}
   m_Layer: 0
   m_Name: Elven_Sword_01
-  m_TagString: Untagged
+  m_TagString: Sword
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
