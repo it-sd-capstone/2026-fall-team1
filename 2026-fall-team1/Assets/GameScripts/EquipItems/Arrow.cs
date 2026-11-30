@@ -25,10 +25,17 @@ public class Arrow : MonoBehaviour
         if (hit) return;
         hit = true;
 
-        //Hopefully stick arrow in target
+        if (collision.gameObject.GetComponent<Enemy>())
+        {
+            collision.gameObject.GetComponent<Enemy>().AdjustHealth((int)rb.linearVelocity.magnitude);
+        } 
+        if (collision.gameObject.GetComponent<Player>())
+        {
+            collision.gameObject.GetComponent<Player>().AdjustHealth((int)rb.linearVelocity.magnitude);
+        }
         rb.isKinematic = true;
         transform.SetParent(collision.transform);
+        gameObject.GetComponent<BoxCollider>().enabled = false;
 
-        collision.gameObject.GetComponent<Enemy>().AdjustHealth((int)rb.linearVelocity.magnitude);
     }
 }
