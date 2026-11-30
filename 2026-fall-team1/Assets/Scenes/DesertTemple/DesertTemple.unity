@@ -11530,6 +11530,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PauseMenu
   pauseScreen: {fileID: 1502104545}
   saveManager: {fileID: 0}
+  firstButton: {fileID: 526207279}
+  secondButton: {fileID: 1339002707}
+  thirdButton: {fileID: 819863571}
+  fourthButton: {fileID: 479836018}
+  fifthButton: {fileID: 1114014850}
 --- !u!4 &956281135
 Transform:
   m_ObjectHideFlags: 0
@@ -15914,7 +15919,7 @@ GameObject:
   - component: {fileID: 1339002710}
   - component: {fileID: 1339002709}
   m_Layer: 5
-  m_Name: Save Game Button (1)
+  m_Name: Save Game Button
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -18371,7 +18376,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PauseMenu
   pauseScreen: {fileID: 1502104545}
-  saveManager: {fileID: 0}
+  saveManager: {fileID: 1652716144}
+  firstButton: {fileID: 526207279}
+  secondButton: {fileID: 1339002707}
+  thirdButton: {fileID: 1339002707}
+  fourthButton: {fileID: 479836018}
+  fifthButton: {fileID: 1114014850}
 --- !u!114 &1502104547
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20320,6 +20330,52 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 4, y: 0.19999999, z: 4}
   m_Center: {x: 2, y: -0.099999994, z: -2}
+--- !u!1 &1652716143
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1652716145}
+  - component: {fileID: 1652716144}
+  m_Layer: 0
+  m_Name: SaveManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1652716144
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1652716143}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8082eaa3609b16b459c80ded6173300e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaveManager
+  player: {fileID: 1781126165}
+  startPosition: {fileID: 0}
+--- !u!4 &1652716145
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1652716143}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 1317.3573, y: -0.00002, z: 524.59784}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1661382394
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -22144,6 +22200,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 085e8e5913b2b3640a5c96086cabb1a8, type: 3}
+--- !u!114 &1781126165 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7842497083484377227, guid: 085e8e5913b2b3640a5c96086cabb1a8, type: 3}
+  m_PrefabInstance: {fileID: 1781126164}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 834023411}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f95475399b482884ebecda8bc12dc3fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Player
 --- !u!1001 &1783010562
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -26829,3 +26896,4 @@ SceneRoots:
   - {fileID: 301739931}
   - {fileID: 1145307657}
   - {fileID: 1746803482}
+  - {fileID: 1652716145}
