@@ -21,6 +21,7 @@ public class Player : Character
     [SerializeField]
     private GameObject ItemHolder;
     [SerializeField] private Animator animator;
+    [SerializeField] public Transform spawnPoint;
 
     private WeaponManager weaponManager;
 
@@ -33,7 +34,12 @@ public class Player : Character
     protected override void Awake()
     {
         base.Awake();
-
+        if (spawnPoint == null )
+        {
+            GameObject defaultSpawn = new GameObject("DefaultSpawnPoint");
+            defaultSpawn.transform.position = transform.position;
+            spawnPoint = defaultSpawn.transform;
+        }
         if (cameraTransform == null)
         { cameraTransform = Camera.main.transform; }
         if (controller == null)
@@ -137,7 +143,23 @@ public class Player : Character
     {
         cameraTransform.GetComponent<CinemachineOrbitalFollow>().HorizontalAxis.Value = transform.eulerAngles.y;
     }
-    public void Respawn() { }
+    public new void Die()
+    {
+        //Throw in some death animations here when we can
+        Respawn();
+    }
+    public void Respawn() 
+    {
+        // 1. Disable CharacterController temporarily so it doesn't override transform.position
+        if (controller != null) controller.enabled = false;
+
+        // 2. Move the player to the spawn point
+        transform.position = spawnPoint.position;
+        transform.rotation = spawnPoint.rotation;
+
+        // 4. Re-enable CharacterController
+        if (controller != null) controller.enabled = true;
+    }
     public void CheckCoins() { }
 
 

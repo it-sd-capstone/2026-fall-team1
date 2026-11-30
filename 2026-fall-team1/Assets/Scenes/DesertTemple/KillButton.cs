@@ -7,7 +7,7 @@ public class KillButton : Enemy
 
     private float buttonHealth = 1f;
 
-    public new void AdjustHealth(int damage)
+    public void AdjustHealth(int damage)
     {
         //Subtract damage and ensure health doesn't go below 0 or above maxHealth
         Debug.Log("Starting Health: " + buttonHealth);
@@ -20,18 +20,4 @@ public class KillButton : Enemy
         }
     }
 
-    //private void OnTriggerEnter(Collider other)
-    //{
-    //    if (killTarget != null && other.CompareTag("Sword")) 
-    //    {
-    //        Debug.Log("Trigger was entered by sword!!");
-    //        killTarget.Die();
-    //    }
-    //}
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 }

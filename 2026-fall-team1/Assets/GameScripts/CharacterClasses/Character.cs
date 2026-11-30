@@ -7,13 +7,13 @@ public class Character : MonoBehaviour
 {
 
     [SerializeField]
-    private float maxHealth = 100f;
+    public float maxHealth = 100f;
     [SerializeField]
-    private int height;
+    public int height;
     [SerializeField]
-    private int width;
+    public int width;
     [SerializeField]
-    private int weight;
+    public int weight;
     [SerializeField]
     public float speed = 5.0f;
 
@@ -50,7 +50,7 @@ public class Character : MonoBehaviour
     }
 
     // public void Attack() { }
-    public void AdjustHealth(int damage) 
+    public void AdjustHealth(float damage) 
     {
         //Subtract damage and ensure health doesn't go below 0 or above maxHealth
         Debug.Log("Starting Health: " + currentHealth);

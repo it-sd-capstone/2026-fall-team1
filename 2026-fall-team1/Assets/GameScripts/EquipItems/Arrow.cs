@@ -29,6 +29,6 @@ public class Arrow : MonoBehaviour
         rb.isKinematic = true;
         transform.SetParent(collision.transform);
 
-        collision.gameObject.GetComponent<Enemy>().AdjustHealth(-(int)rb.linearVelocity.magnitude);
+        collision.gameObject.GetComponent<Enemy>().AdjustHealth((int)rb.linearVelocity.magnitude);
     }
 }
