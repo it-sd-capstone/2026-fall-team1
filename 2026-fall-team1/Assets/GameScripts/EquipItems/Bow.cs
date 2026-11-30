@@ -29,7 +29,7 @@ public class Bow : MonoBehaviour
         }
     }
 
-    // Matches an Input Action named "BowAim" (Vector2 Composite for I, J, K, L)
+    // Matches an Input Action named "OnAttack" (Vector2 Composite for I, J, K, L)
     private void OnAttack(InputValue value)
     {
         aimInput = value.Get<Vector2>();

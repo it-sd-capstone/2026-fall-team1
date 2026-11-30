@@ -25,8 +25,12 @@ public class WeaponManager : MonoBehaviour
             if (weapons[i] != null) weapons[i].SetActive(false);
         }
 
-        weapons[index].SetActive(true);
-        currentWeapon = index;
+
+        if (unlockedWeapons[index] == true) 
+        { 
+            weapons[index].SetActive(true);
+            currentWeapon = index;
+        }
         RefreshHUD();
     }
 
