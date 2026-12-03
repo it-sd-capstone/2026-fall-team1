@@ -129,7 +129,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 102350, guid: 758e12dc751c3974f9ea828b826a0894, type: 3}
       propertyPath: m_Name
-      value: TeleportStaff
+      value: DashStaff
       objectReference: {fileID: 0}
     - target: {fileID: 472604, guid: 758e12dc751c3974f9ea828b826a0894, type: 3}
       propertyPath: m_LocalPosition.x
@@ -171,10 +171,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9577950, guid: 758e12dc751c3974f9ea828b826a0894, type: 3}
+      propertyPath: m_Controller
+      value: 
+      objectReference: {fileID: 9100000, guid: d1e7f6291a19844e4a5aee82b6619b11, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 102350, guid: 758e12dc751c3974f9ea828b826a0894, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2106376189}
   m_SourcePrefab: {fileID: 100100000, guid: 758e12dc751c3974f9ea828b826a0894, type: 3}
 --- !u!1 &183436103
 GameObject:
@@ -1486,8 +1493,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7292892723500065509, guid: 085e8e5913b2b3640a5c96086cabb1a8, type: 3}
       propertyPath: weapons.Array.size
-      value: 3
+      value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 7292892723500065509, guid: 085e8e5913b2b3640a5c96086cabb1a8, type: 3}
+      propertyPath: 'weapons.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2106376187}
     - target: {fileID: 7292892723500065509, guid: 085e8e5913b2b3640a5c96086cabb1a8, type: 3}
       propertyPath: 'weapons.Array.data[2]'
       value: 
@@ -1888,6 +1899,28 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 472604, guid: 758e12dc751c3974f9ea828b826a0894, type: 3}
   m_PrefabInstance: {fileID: 105659143}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2106376187 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 102350, guid: 758e12dc751c3974f9ea828b826a0894, type: 3}
+  m_PrefabInstance: {fileID: 105659143}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2106376189
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2106376187}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f264d4b6856274049ad9527efd24c77d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DashStaff
+  player: {fileID: 1611956776}
+  cameraTransform: {fileID: 1062685059}
+  animator: {fileID: 553997252}
+  dashDuration: 2
+  dashSpeed: 20
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

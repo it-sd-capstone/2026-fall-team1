@@ -58,7 +58,7 @@ public class Sword : MonoBehaviour
         if (attackTime > 0f)
         {
             attackTime -= Time.deltaTime;
-            if (attackTime < 0f)
+            if (attackTime <= 0f)
             {
                 attacking = false;
             }
