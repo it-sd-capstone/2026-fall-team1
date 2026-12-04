@@ -20,6 +20,8 @@ public class WeaponManager : MonoBehaviour
         if (index < 0 || index >= weapons.Length) { return; }
         if (weapons[index] == null) { return; }
 
+        if (index >= unlockedWeapons.Length || !unlockedWeapons[index]) { return; }
+
         for (int i = 0; i < weapons.Length; i++)
         {
             if (weapons[i] != null) weapons[i].SetActive(false);

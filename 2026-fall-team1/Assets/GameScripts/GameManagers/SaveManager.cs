@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class SaveManager : MonoBehaviour
 {
@@ -10,7 +11,29 @@ public class SaveManager : MonoBehaviour
     private SaveData saveData;
     private const string SaveKey = "GameSave";
 
+    private void Start()
+    {
+        // Automatically load saved checkpoint/position if a save exists for this scene
+        if (HasSaveFile())
+        {
+            string json = PlayerPrefs.GetString(SaveKey);
+            SaveData existingSave = JsonUtility.FromJson<SaveData>(json);
+            if (existingSave != null && existingSave.currentScene == SceneManager.GetActiveScene().name)
+            {
+                LoadGame();
+            }
+        }
+    }
+
+    // Standard save using the player's current position
     public void SaveGame()
+    {
+        if (player == null) { Debug.LogError("Player reference is missing."); return; }
+        SaveAtCheckpoint(player.transform.position, player.transform.rotation);
+    }
+
+    // Checkpoint save using the exact checkpoint spawn transform
+    public void SaveAtCheckpoint(Vector3 checkpointPosition, Quaternion checkpointRotation)
     {
         if (player == null) { Debug.LogError("Player reference is missing."); return; }
 
@@ -20,14 +43,14 @@ public class SaveManager : MonoBehaviour
         saveData.lives = player.Lives;
         saveData.coins = player.Coins;
 
-        saveData.currentScene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+        saveData.currentScene = SceneManager.GetActiveScene().name;
 
-        Vector3 position = player.transform.position;
-        saveData.posX = position.x;
-        saveData.posY = position.y;
-        saveData.posZ = position.z;
+        // Save the checkpoint's exact spawn position and rotation
+        saveData.posX = checkpointPosition.x;
+        saveData.posY = checkpointPosition.y;
+        saveData.posZ = checkpointPosition.z;
 
-        Vector3 rotation = player.transform.eulerAngles;
+        Vector3 rotation = checkpointRotation.eulerAngles;
         saveData.rotX = rotation.x;
         saveData.rotY = rotation.y;
         saveData.rotZ = rotation.z;
@@ -40,13 +63,13 @@ public class SaveManager : MonoBehaviour
         PlayerPrefs.SetString(SaveKey, json);
         PlayerPrefs.Save();
 
-        Debug.Log("Game Saved");
+        Debug.Log($"Checkpoint Saved at {checkpointPosition}");
     }
 
     public void LoadGame()
     {
         if (player == null) { Debug.LogError("Player reference is missing."); return; }
-        
+
         if (!PlayerPrefs.HasKey(SaveKey)) { Debug.Log("No save file found."); return; }
 
         string json = PlayerPrefs.GetString(SaveKey);
@@ -71,10 +94,9 @@ public class SaveManager : MonoBehaviour
 
         if (controller != null) { controller.enabled = true; }
         Debug.Log("Game Loaded");
-      
     }
 
-    public bool HasSaveFile() {  return PlayerPrefs.HasKey(SaveKey); }
+    public bool HasSaveFile() { return PlayerPrefs.HasKey(SaveKey); }
 
     public void DeleteSave()
     {
@@ -99,7 +121,9 @@ public class SaveManager : MonoBehaviour
         // add when ready
         // playerInventory.ClearInventory();
 
-        if (startPosition != null) { CharacterController controller = player.GetComponent<CharacterController>();
+        if (startPosition != null)
+        {
+            CharacterController controller = player.GetComponent<CharacterController>();
             if (controller != null) { controller.enabled = false; }
 
             player.transform.SetPositionAndRotation(startPosition.position, startPosition.rotation);
@@ -108,5 +132,4 @@ public class SaveManager : MonoBehaviour
         }
         Debug.Log("New game");
     }
-
 }
