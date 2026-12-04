@@ -2,15 +2,12 @@ using UnityEngine;
 
 public class WindGust : MonoBehaviour
 {
-    [SerializeField]
-    public float riseSpeed = 3f;
-    [SerializeField]
-    public float duration = 1.0f;
+    [SerializeField] public float riseSpeed = 3f;
+    [SerializeField] public float duration = 1.0f;
 
     void Start()
     {
         Destroy(gameObject, duration);
-
     }
 
     void Update()
@@ -18,35 +15,15 @@ public class WindGust : MonoBehaviour
         transform.Translate(Vector3.up * riseSpeed * Time.deltaTime);
     }
 
-
-
-    private void OnCollisionEnter(Collision collision)
+    private void OnTriggerStay(Collider other)
     {
-        if (collision.gameObject.CompareTag("Player") || collision.gameObject.CompareTag("Character"))
+        if (other.CompareTag("Player") || other.CompareTag("Character"))
         {
-            collision.transform.SetParent(transform);
-        }
-    }
- private void OnCollisionExit(Collision collision)
-    {
-        if (collision.gameObject.CompareTag("Player") || collision.gameObject.CompareTag("Character"))
-        {
-            // Only unparent if this wind gust is still the parent
-            if (collision.transform.parent == transform)
+            if (other.TryGetComponent<CharacterController>(out CharacterController controller))
             {
-                collision.transform.SetParent(null);
+                // Moves the player upward smoothly without changing hierarchy parents
+                controller.Move(Vector3.up * riseSpeed * Time.deltaTime);
             }
         }
-    }
-    private void OnDestroy()
-    {
-        foreach (Transform child in transform)
-        {
-            if (child.CompareTag("Player"))
-            {
-                child.SetParent(null);
-            }
-        }
-
     }
 }

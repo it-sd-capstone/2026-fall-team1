@@ -679,7 +679,7 @@ MonoBehaviour:
   - {fileID: 1434476397}
   - {fileID: 273487493}
   - {fileID: 1608638277}
-  unlockedWeapons: 01y
+  unlockedWeapons: 01010101y
   currentWeapon: 0
   weaponImage: []
   activeInventoryHUD: {fileID: 0}
