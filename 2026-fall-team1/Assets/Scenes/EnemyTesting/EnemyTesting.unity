@@ -217,6 +217,11 @@ Transform:
   - {fileID: 1697131574}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &308733353 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4031594112736390181, guid: 085e8e5913b2b3640a5c96086cabb1a8, type: 3}
+  m_PrefabInstance: {fileID: 1358037071}
+  m_PrefabAsset: {fileID: 0}
 --- !u!95 &553997252 stripped
 Animator:
   m_CorrespondingSourceObject: {fileID: 6763112619819993077, guid: 085e8e5913b2b3640a5c96086cabb1a8, type: 3}
@@ -347,6 +352,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 183436104}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &735967339 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1337609295284852246, guid: 085e8e5913b2b3640a5c96086cabb1a8, type: 3}
+  m_PrefabInstance: {fileID: 1358037071}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &890335245
 GameObject:
   m_ObjectHideFlags: 0
@@ -1493,22 +1503,50 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7292892723500065509, guid: 085e8e5913b2b3640a5c96086cabb1a8, type: 3}
       propertyPath: weapons.Array.size
-      value: 1
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 7292892723500065509, guid: 085e8e5913b2b3640a5c96086cabb1a8, type: 3}
       propertyPath: 'weapons.Array.data[0]'
       value: 
-      objectReference: {fileID: 2106376187}
+      objectReference: {fileID: 735967339}
     - target: {fileID: 7292892723500065509, guid: 085e8e5913b2b3640a5c96086cabb1a8, type: 3}
-      propertyPath: 'weapons.Array.data[2]'
+      propertyPath: 'weapons.Array.data[1]'
       value: 
       objectReference: {fileID: 1066063981}
     - target: {fileID: 7292892723500065509, guid: 085e8e5913b2b3640a5c96086cabb1a8, type: 3}
+      propertyPath: 'weapons.Array.data[2]'
+      value: 
+      objectReference: {fileID: 308733353}
+    - target: {fileID: 7292892723500065509, guid: 085e8e5913b2b3640a5c96086cabb1a8, type: 3}
+      propertyPath: 'weapons.Array.data[3]'
+      value: 
+      objectReference: {fileID: 2106376187}
+    - target: {fileID: 7292892723500065509, guid: 085e8e5913b2b3640a5c96086cabb1a8, type: 3}
+      propertyPath: 'weapons.Array.data[4]'
+      value: 
+      objectReference: {fileID: 2106376187}
+    - target: {fileID: 7292892723500065509, guid: 085e8e5913b2b3640a5c96086cabb1a8, type: 3}
       propertyPath: unlockedWeapons.Array.size
-      value: 1
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 7292892723500065509, guid: 085e8e5913b2b3640a5c96086cabb1a8, type: 3}
       propertyPath: 'unlockedWeapons.Array.data[0]'
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7292892723500065509, guid: 085e8e5913b2b3640a5c96086cabb1a8, type: 3}
+      propertyPath: 'unlockedWeapons.Array.data[1]'
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7292892723500065509, guid: 085e8e5913b2b3640a5c96086cabb1a8, type: 3}
+      propertyPath: 'unlockedWeapons.Array.data[2]'
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7292892723500065509, guid: 085e8e5913b2b3640a5c96086cabb1a8, type: 3}
+      propertyPath: 'unlockedWeapons.Array.data[3]'
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7292892723500065509, guid: 085e8e5913b2b3640a5c96086cabb1a8, type: 3}
+      propertyPath: 'unlockedWeapons.Array.data[4]'
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7500157288102908366, guid: 085e8e5913b2b3640a5c96086cabb1a8, type: 3}
