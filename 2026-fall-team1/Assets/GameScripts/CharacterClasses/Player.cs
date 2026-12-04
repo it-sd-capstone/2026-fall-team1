@@ -22,6 +22,7 @@ public class Player : Character
     private GameObject ItemHolder;
     [SerializeField] private Animator animator;
     [SerializeField] public Transform spawnPoint;
+    [SerializeField] private SaveManager saveManager;
 
     private WeaponManager weaponManager;
 
@@ -34,21 +35,24 @@ public class Player : Character
     protected override void Awake()
     {
         base.Awake();
-        if (spawnPoint == null )
+        if (spawnPoint == null)
         {
             GameObject defaultSpawn = new GameObject("DefaultSpawnPoint");
-            defaultSpawn.transform.position = transform.position;
+            defaultSpawn.transform.SetPositionAndRotation(transform.position, transform.rotation);
             spawnPoint = defaultSpawn.transform;
         }
         if (cameraTransform == null)
         { cameraTransform = Camera.main.transform; }
         if (controller == null)
         { controller = GetComponent<CharacterController>(); }
+        if (saveManager == null)
+        { saveManager = FindAnyObjectByType<SaveManager>(); }
+
         weaponManager = ItemHolder.GetComponent<WeaponManager>();
     }
+
     void Update()
     {
-
         if (controller.isGrounded && playerVelocity.y < 0)
         {
             playerVelocity.y = groundedSlopeForce;
@@ -82,7 +86,7 @@ public class Player : Character
                 transform.rotation = Quaternion.RotateTowards(
                     transform.rotation,
                     targetRotation,
-                    playerTurnSpeed * Time.deltaTime 
+                    playerTurnSpeed * Time.deltaTime
                     );
             }
 
@@ -92,9 +96,7 @@ public class Player : Character
         playerVelocity.y += Physics.gravity.y * Time.deltaTime;
         controller.Move(playerVelocity * Time.deltaTime);
 
-
         if (animator != null)
-
         {
             animator.SetFloat("Speed", moveInput.magnitude);
             // add in if we use sprint like the animator
@@ -102,13 +104,16 @@ public class Player : Character
             animator.SetBool("Grounded", controller.isGrounded);
             animator.SetFloat("VerticalSpeed", playerVelocity.y);
         }
+
+        if (CurrentHealth <= 0)
+        {
+            Die();
+        }
     }
+
     public void OnMove(InputValue value)
     {
-        //Debug.Log("OnMove called");
         moveInput = value.Get<Vector2>();
-        //Debug.Log("Move Received: " + moveInput);
-
     }
 
     public void OnJump()
@@ -139,59 +144,50 @@ public class Player : Character
 
     public void DoubleJump() { }
 
-    public void OnCameraFocus() 
+    public void OnCameraFocus()
     {
         cameraTransform.GetComponent<CinemachineOrbitalFollow>().HorizontalAxis.Value = transform.eulerAngles.y;
     }
+
     public new void Die()
     {
         //Throw in some death animations here when we can
         Respawn();
     }
-    public void Respawn() 
+
+    public void Respawn()
     {
-        // 1. Disable CharacterController temporarily so it doesn't override transform.position
-        if (controller != null) controller.enabled = false;
+        // Reset momentum so gravity doesn't carry over into the respawn
+        playerVelocity = Vector3.zero;
 
-        // 2. Move the player to the spawn point
-        transform.position = spawnPoint.position;
-        transform.rotation = spawnPoint.rotation;
+        // If a checkpoint/save file exists, load position and saved stats from SaveManager
+        if (saveManager != null && saveManager.HasSaveFile())
+        {
+            saveManager.LoadGame();
 
-        // 4. Re-enable CharacterController
-        if (controller != null) controller.enabled = true;
+            // Ensure health is restored above 0 in case the player saved at zero health
+            if (CurrentHealth <= 0)
+            {
+                CurrentHealth = maxHealth;
+            }
+        }
+        else
+        {
+            // Fallback to default spawnPoint if the player dies before hitting any checkpoint
+            CurrentHealth = maxHealth;
+
+            if (spawnPoint != null)
+            {
+                if (controller != null) { controller.enabled = false; }
+                transform.SetPositionAndRotation(spawnPoint.position, spawnPoint.rotation);
+                if (controller != null) { controller.enabled = true; }
+            }
+        }
     }
+
     public void CheckCoins() { }
-
-
-    //        float horizontal = moveInput.x;
-    //        float vertical = moveInput.y;
-
-    //        Vector3 inputDirection = new Vector3(horizontal, 0f, vertical).normalized;
-
-    //        if (inputDirection.magnitude >= 0.1f)
-    //        {
-
-    //            Vector3 camForward = cameraTransform.forward;
-    //            Vector3 camRight = cameraTransform.right;
-
-    //            camForward.y = 0f;
-    //            camRight.y = 0f;
-
-    //            camForward.Normalize();
-    //            camRight.Normalize();
-
-    //            Vector3 moveDirection = (camForward * inputDirection.z) + (camRight * inputDirection.x);
-
-    //            controller.Move(moveDirection * speed * Time.deltaTime);
-
-
-
-    //        }
-    //    }
-    //}
 
     // added public constructors for save access
     public int Lives { get { return lives; } set { lives = value; } }
     public int Coins { get { return coins; } set { coins = value; } }
-
 }

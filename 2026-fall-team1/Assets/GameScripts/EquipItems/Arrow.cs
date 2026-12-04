@@ -8,7 +8,9 @@ public class Arrow : MonoBehaviour
 
     private void Awake()
     {
-        rb = GetComponent<Rigidbody>(); 
+        rb = GetComponent<Rigidbody>();
+        // Continuous Dynamic prevents fast arrows from tunneling through thin walls/enemies
+        rb.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
         Destroy(gameObject, lifeTime);
     }
 
@@ -25,17 +27,17 @@ public class Arrow : MonoBehaviour
         if (hit) return;
         hit = true;
 
-        if (collision.gameObject.GetComponent<Enemy>())
+        if (collision.gameObject.TryGetComponent<Enemy>(out Enemy enemy))
         {
-            collision.gameObject.GetComponent<Enemy>().AdjustHealth((int)rb.linearVelocity.magnitude);
-        } 
-        if (collision.gameObject.GetComponent<Player>())
-        {
-            collision.gameObject.GetComponent<Player>().AdjustHealth((int)rb.linearVelocity.magnitude);
+            enemy.AdjustHealth((int)rb.linearVelocity.magnitude);
         }
-        rb.isKinematic = true;
-        transform.SetParent(collision.transform);
-        gameObject.GetComponent<BoxCollider>().enabled = false;
 
+        // Freeze physics and stick into whatever was hit (enemy, wall, or ground)
+        rb.linearVelocity = Vector3.zero;
+        rb.angularVelocity = Vector3.zero;
+        rb.isKinematic = true;
+
+        transform.SetParent(collision.transform);
+        GetComponent<BoxCollider>().enabled = false;
     }
 }

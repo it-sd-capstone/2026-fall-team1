@@ -58,7 +58,7 @@ public class Sword : MonoBehaviour
         if (attackTime > 0f)
         {
             attackTime -= Time.deltaTime;
-            if (attackTime < 0f)
+            if (attackTime <= 0f)
             {
                 attacking = false;
             }
@@ -98,10 +98,7 @@ public class Sword : MonoBehaviour
 
 
 
-        /* Play the attack animation
-        I think attacking will actually be easier once we figure out the animation, we can have the hitbox stay active during the entire animation
-        that way attacking in different directions will be more intuitive
-        */
+        //Attack animation
         animator.SetTrigger("AttackTrigger");
 
         // Detect Enemies in range
