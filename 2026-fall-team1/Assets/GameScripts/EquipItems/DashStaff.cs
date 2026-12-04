@@ -18,6 +18,7 @@ public class DashStaff : MonoBehaviour
     private float dashDelay;
     private Vector3 dashVelocity;
     private CharacterController controller;
+    private float groundedSlopeForce = -2f;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
@@ -75,6 +76,7 @@ public class DashStaff : MonoBehaviour
         right.Normalize();
 
         Vector3 newDashDirection = (forward * attackDirection.z + right * attackDirection.x).normalized;
+        Vector3 gravityForce = new Vector3(0f, groundedSlopeForce, 0f);
 
         Quaternion targetRotation = Quaternion.LookRotation(newDashDirection, Vector3.up);
         player.transform.rotation = targetRotation;
@@ -83,7 +85,7 @@ public class DashStaff : MonoBehaviour
         animator.SetTrigger("AttackTrigger");
 
         // Apply the burst of speed
-        dashVelocity = newDashDirection * dashSpeed;
+        dashVelocity = newDashDirection * dashSpeed + gravityForce;
 
 
     }
