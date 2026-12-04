@@ -30,8 +30,8 @@ Transform:
   m_LocalScale: {x: 0.79171747, y: 0.6078751, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 6579218971807507589}
   - {fileID: 2513393055687198550}
+  - {fileID: 6579218971807507589}
   - {fileID: 4218061815373419421}
   m_Father: {fileID: 6706844796342434829}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -52,6 +52,11 @@ MonoBehaviour:
   - {fileID: 5756147383697139180}
   unlockedWeapons: 01y
   currentWeapon: 0
+  characterAnimator: {fileID: 6763112619819993077}
+  defaultController: {fileID: 9100000, guid: d1e7f6291a19844e4a5aee82b6619b11, type: 2}
+  weaponOverrideControllers:
+  - {fileID: 0}
+  - {fileID: 22100000, guid: 1f707d5056ef2cf4fba7a6cf17157c37, type: 2}
   weaponImage: []
   activeInventoryHUD: {fileID: 0}
 --- !u!1 &8964976277258355252
@@ -226,6 +231,8 @@ MonoBehaviour:
   controller: {fileID: 4777606554091133520}
   ItemHolder: {fileID: 4151637085515366465}
   animator: {fileID: 6763112619819993077}
+  spawnPoint: {fileID: 0}
+  saveManager: {fileID: 0}
 --- !u!143 &4777606554091133520
 CharacterController:
   m_ObjectHideFlags: 0

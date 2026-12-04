@@ -7,6 +7,7 @@ public class WindStaff : MonoBehaviour
     public float spawnDistanceBelow = 1.1f; // Adjust based on player height relative to item
     public float cooldown = 2f;
     public CharacterController characterController;
+    public Animator animator;
 
     private float nextUseTime = 0f;
 
@@ -14,9 +15,9 @@ public class WindStaff : MonoBehaviour
     private void OnWindUse()
     {
         Debug.Log("Wind staff was used!!!");
-        //Input to use item
         if (Time.time > nextUseTime)
         {
+            animator.SetTrigger("WindUseTrigger");
             SpawnWindGust();
             nextUseTime = Time.time + cooldown;
         }

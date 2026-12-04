@@ -7,6 +7,7 @@ TagManager:
   - Sword
   - Wind
   - Character
+  - Environment
   layers:
   - Default
   - TransparentFX

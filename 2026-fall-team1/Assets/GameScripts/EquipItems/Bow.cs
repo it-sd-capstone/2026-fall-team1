@@ -92,12 +92,25 @@ public class Bow : MonoBehaviour
         float chargePercent = Mathf.Clamp01(chargeTimer / maxChargeTime);
         float launchForce = Mathf.Lerp(minForce, maxForce, chargePercent);
 
-        Transform firingPoint = spawnPoint != null ? spawnPoint : playerRoot;
-        GameObject arrow = Instantiate(arrowPrefab, firingPoint.position, firingPoint.rotation);
+        // Use the exact aim direction instead of spawnPoint.forward
+        Vector3 shootDir = lastAimDirection.sqrMagnitude > 0.01f ? lastAimDirection : playerRoot.forward;
+        Vector3 spawnPos = spawnPoint != null ? spawnPoint.position : playerRoot.position + shootDir * 1f;
+
+        GameObject arrow = Instantiate(arrowPrefab, spawnPos, Quaternion.LookRotation(shootDir));
+
+        // Prevent the arrow from colliding with the player or bow on spawn
+        if (arrow.TryGetComponent<Collider>(out Collider arrowCol))
+        {
+            foreach (Collider playerCol in playerRoot.GetComponentsInChildren<Collider>())
+            {
+                Physics.IgnoreCollision(arrowCol, playerCol);
+            }
+        }
 
         if (arrow.TryGetComponent<Rigidbody>(out Rigidbody rb))
         {
-            rb.AddForce(firingPoint.forward * launchForce, ForceMode.Impulse);
+            rb.AddForce(shootDir * launchForce, ForceMode.Impulse);
         }
     }
+
 }
