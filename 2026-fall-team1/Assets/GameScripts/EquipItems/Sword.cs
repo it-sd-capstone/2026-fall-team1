@@ -27,6 +27,8 @@ public class Sword : MonoBehaviour
     private Vector2 attackInput;
     private bool attacking = false;
     private float attackTime;
+    private float knockbackForce = 10f;
+    private bool attackHit = false;
     
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -61,6 +63,7 @@ public class Sword : MonoBehaviour
             if (attackTime <= 0f)
             {
                 attacking = false;
+                attackHit = false;
             }
         }
     }
@@ -101,19 +104,45 @@ public class Sword : MonoBehaviour
         //Attack animation
         animator.SetTrigger("AttackTrigger");
 
-        // Detect Enemies in range
-        Collider[] hitEnemies = Physics.OverlapSphere(attackPoint.position, attackRange, enemyLayers);
+        //// Detect Enemies in range
+        //Collider[] hitEnemies = Physics.OverlapSphere(attackPoint.position, attackRange, enemyLayers);
 
-        // Damage all Enemies 
-        foreach (Collider enemy in hitEnemies)
+        //// Damage all Enemies 
+        //foreach (Collider enemy in hitEnemies)
+        //{
+        //    Debug.Log("enemy hit");
+        //    if (enemy.GetComponent<Enemy>()) 
+        //    {
+        //        Debug.Log("damage enemy");
+        //        enemy.GetComponent<Enemy>().AdjustHealth(attackDamage);
+        //    } else
+        //    {
+        //        Debug.Log(enemy.name + " Not registering as an enemy");
+        //    }
+
+        //}
+    }
+
+    public void onContactEnter(Collider enemyCollider)
+    {
+        if (enemyCollider.GetComponent<Enemy>() && attacking && !attackHit)
         {
-            Debug.Log("enemy hit");
-            if (enemy.GetComponent<Enemy>()) 
+            Debug.Log("Enemy Hit");
+            // Damage Enemy
+            enemyCollider.GetComponent<Enemy>().AdjustHealth(attackDamage);
+
+            // Knockback Enemy if possible
+            Rigidbody rbEnemy = enemyCollider.GetComponent<Rigidbody>();
+            if (rbEnemy != null)
             {
-                enemy.GetComponent<Enemy>().AdjustHealth(attackDamage);
+                Vector3 direction = (rbEnemy.transform.position - PlayerCharacter.transform.position).normalized;
+                direction.y = 0.1f;
+
+                rbEnemy.linearVelocity = Vector3.zero;
+                rbEnemy.AddForce(direction * knockbackForce, ForceMode.Impulse);
             }
-            
         }
+
     }
 
     private void OnDrawGizmosSelected()

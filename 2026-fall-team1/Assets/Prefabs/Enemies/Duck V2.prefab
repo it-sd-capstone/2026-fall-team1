@@ -107,7 +107,7 @@ SphereCollider:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 4294967295
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -191,7 +191,7 @@ GameObject:
   - component: {fileID: 2239799024344617299}
   - component: {fileID: 7542191492124414107}
   - component: {fileID: 1821398048467547373}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: Aggro
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -586,7 +586,7 @@ GameObject:
   - component: {fileID: 1805415722973583082}
   - component: {fileID: 908143064662404991}
   - component: {fileID: 3317334170184778615}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: HitBox
   m_TagString: Untagged
   m_Icon: {fileID: 0}

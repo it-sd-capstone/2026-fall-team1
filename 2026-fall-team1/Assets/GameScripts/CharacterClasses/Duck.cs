@@ -54,7 +54,7 @@ public class Duck : Enemy
         Vector3 lookDirection = (playerLocation - transform.position);
         if (Vector3.Distance(transform.position, playerLocation) < attackRange)
         {
-            Debug.Log("attack called");
+            //Debug.Log("attack called");
             Attack();
         }
         else if (lookDirection != Vector3.zero)
@@ -73,7 +73,7 @@ public class Duck : Enemy
         attacking=true;
         attackTime = attackDelay;
         float launchForce = 10f;
-        Debug.Log("Attack Started");
+        //Debug.Log("Attack Started");
 
         // Play attack animation
 
@@ -100,8 +100,8 @@ public class Duck : Enemy
         if (attackTime <= 0)
         {
             attacking = false;
-            Debug.Log("Attack Finished");
-        } 
+            //Debug.Log("Attack Finished");
+        }
     }
 
 
