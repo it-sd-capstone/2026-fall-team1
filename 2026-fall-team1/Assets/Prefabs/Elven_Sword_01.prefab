@@ -113,7 +113,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   attackDamage: 5
-  attackDelay: 0.5
+  attackDelay: 1
   cameraTransform: {fileID: 0}
   animator: {fileID: 0}
 --- !u!1 &4959167866485729281
