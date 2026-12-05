@@ -31,6 +31,7 @@ public class Enemy : Character
     protected float waitTime = 1f;
     protected int currentIndex;
     private float waitTimer;
+    private float knockbackForce = 5f;
     
 
     protected override void Awake()
@@ -72,6 +73,15 @@ public class Enemy : Character
         if ( playerCharacter.GetComponent<Player>())
         {
             playerCharacter.GetComponent<Player>().AdjustHealth(attackDamage);
+
+            // Bounce the enemy back a bit
+            Rigidbody rbEnemy = GetComponent<Rigidbody>();
+            Vector3 direction = (playerCharacter.transform.position - transform.position).normalized;
+            direction.y = 0f;
+
+            rbEnemy.linearVelocity = Vector3.zero;
+            rbEnemy.AddForce(-direction * knockbackForce, ForceMode.Impulse);
+
         }
     }
 
