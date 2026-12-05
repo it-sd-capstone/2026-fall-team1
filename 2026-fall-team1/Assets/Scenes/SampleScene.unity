@@ -679,8 +679,11 @@ MonoBehaviour:
   - {fileID: 1434476397}
   - {fileID: 273487493}
   - {fileID: 1608638277}
-  unlockedWeapons: 01010101y
+  unlockedWeapons: 01y
   currentWeapon: 0
+  characterAnimator: {fileID: 0}
+  defaultController: {fileID: 0}
+  weaponOverrideControllers: []
   weaponImage: []
   activeInventoryHUD: {fileID: 0}
 --- !u!1 &386402088
@@ -1863,7 +1866,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1132280441}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 741aaba6c19582e48989103fecad64f5, type: 3}
   m_Name: 
@@ -2382,6 +2385,7 @@ MonoBehaviour:
   ItemHolder: {fileID: 386129775}
   animator: {fileID: 521451383}
   spawnPoint: {fileID: 0}
+  saveManager: {fileID: 0}
 --- !u!143 &1749677573
 CharacterController:
   m_ObjectHideFlags: 0
@@ -2545,6 +2549,11 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PauseInputManager
   pauseMenu: {fileID: 956589773}
+--- !u!1 &1752434536 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8043295916051884466, guid: 64b4b6e9e66f69e4a8f7a235585265c3, type: 3}
+  m_PrefabInstance: {fileID: 2468653007657723062}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1774685847
 GameObject:
   m_ObjectHideFlags: 0
@@ -3115,6 +3124,10 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
+    - target: {fileID: 8261660730795994995, guid: 64b4b6e9e66f69e4a8f7a235585265c3, type: 3}
+      propertyPath: fifthButton
+      value: 
+      objectReference: {fileID: 1752434536}
     - target: {fileID: 8261660730795994995, guid: 64b4b6e9e66f69e4a8f7a235585265c3, type: 3}
       propertyPath: saveManager
       value: 
