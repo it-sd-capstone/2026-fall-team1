@@ -128,6 +128,7 @@ public class Sword : MonoBehaviour
         if (enemyCollider.GetComponent<Enemy>() && attacking && !attackHit)
         {
             Debug.Log("Enemy Hit");
+            attackHit = true;
             // Damage Enemy
             enemyCollider.GetComponent<Enemy>().AdjustHealth(attackDamage);
 
