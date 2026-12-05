@@ -321,7 +321,7 @@
                     "id": "77e299e8-4cfb-4b32-9039-dfaf9d8a4515",
                     "path": "<Gamepad>/rightStick",
                     "interactions": "",
-                    "processors": "StickDeadzone",
+                    "processors": "StickDeadzone(min=0.25)",
                     "groups": ";Gamepad",
                     "action": "Attack",
                     "isComposite": false,

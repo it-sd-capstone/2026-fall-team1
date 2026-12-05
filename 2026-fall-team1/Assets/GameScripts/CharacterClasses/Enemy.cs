@@ -31,6 +31,8 @@ public class Enemy : Character
     protected float waitTime = 1f;
     protected int currentIndex;
     private float waitTimer;
+    private float knockbackForce = 5f;
+    private GameObject aggroLight;
     
 
     protected override void Awake()
@@ -51,6 +53,13 @@ public class Enemy : Character
             aggroSphere = aggroTransform.gameObject;
             aggroSphere.transform.localScale *= aggroRange;
         }
+        
+        Transform pointLight = transform.Find("AggroLight");
+        if (pointLight != null)
+        {
+            aggroLight = pointLight.gameObject;
+            aggroLight.SetActive(false);
+        }
         base.Awake();
     }
 
@@ -58,12 +67,14 @@ public class Enemy : Character
     {
         onPatrol = false;
         chasePlayer = true;
+        if (aggroLight) { aggroLight.SetActive(true); }       
     }
 
     public void onAggroExit(Collider playerCollidere)
     {
         chasePlayer = false;
         returnToSpawnTimer = returnToSpawnDelay;
+        if (aggroLight) { aggroLight.SetActive(false); }
     }
 
     public void onContactEnter(Collider playerCollider)
@@ -72,6 +83,15 @@ public class Enemy : Character
         if ( playerCharacter.GetComponent<Player>())
         {
             playerCharacter.GetComponent<Player>().AdjustHealth(attackDamage);
+
+            // Bounce the enemy back a bit
+            Rigidbody rbEnemy = GetComponent<Rigidbody>();
+            Vector3 direction = (playerCharacter.transform.position - transform.position).normalized;
+            direction.y = 0f;
+
+            rbEnemy.linearVelocity = Vector3.zero;
+            rbEnemy.AddForce(-direction * knockbackForce, ForceMode.Impulse);
+
         }
     }
 

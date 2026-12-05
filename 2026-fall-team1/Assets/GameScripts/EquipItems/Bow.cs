@@ -7,6 +7,7 @@ public class Bow : MonoBehaviour
     public Transform playerRoot; // Assign your Player's root Transform here
     public GameObject arrowPrefab;
     public Transform spawnPoint;
+    public Animator animator;
 
     [Header("Firing Settings")]
     public float cooldown = 1f;
@@ -21,12 +22,16 @@ public class Bow : MonoBehaviour
     private float nextUseTime;
     private bool isDrawing;
 
+    private Vector3 startTransform;
+    public Vector3 animationTransform = new Vector3(0.672f, 0.003f, -0.01f);
+
     private void Awake()
     {
         if (playerRoot == null)
         {
             playerRoot = transform.root;
         }
+        startTransform = transform.localPosition; 
     }
 
     // Matches an Input Action named "OnAttack" (Vector2 Composite for I, J, K, L)
@@ -44,6 +49,8 @@ public class Bow : MonoBehaviour
             {
                 isDrawing = true;
                 chargeTimer = 0f;
+                animator.SetTrigger("DrawBowTrigger");
+                transform.localPosition = animationTransform;
             }
         }
         // 2. Player released all I/J/K/L keys
@@ -57,8 +64,10 @@ public class Bow : MonoBehaviour
                 playerRoot.rotation = Quaternion.LookRotation(lastAimDirection);
             }
 
+            animator.SetTrigger("FireBowTrigger");
             FireArrow();
             nextUseTime = Time.time + cooldown;
+            transform.localPosition = startTransform;
         }
     }
 
