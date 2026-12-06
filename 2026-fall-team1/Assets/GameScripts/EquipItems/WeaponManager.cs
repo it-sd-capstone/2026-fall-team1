@@ -7,6 +7,8 @@ public class WeaponManager : MonoBehaviour
     public bool[] unlockedWeapons;
     public int currentWeapon = -1;
 
+    public bool unlockAllWeaponsOnStart = false;
+
     [Header("Animation Settings")]
     [SerializeField] private Animator characterAnimator;
     [SerializeField] private RuntimeAnimatorController defaultController;
@@ -17,10 +19,39 @@ public class WeaponManager : MonoBehaviour
     public Sprite[] weaponImage;
     public ActiveInventoryHUD activeInventoryHUD;
 
+    private void Awake() { InitializeUnlockedWeapons(); }
+
     private void Start()
     {
         EquipWeapon(0);
         RefreshHUD();
+    }
+
+    private void InitializeUnlockedWeapons()
+    {
+        if (weapons == null) return;
+
+        if (unlockedWeapons == null || unlockedWeapons.Length != weapons.Length)
+        {
+            bool[] newUnlockedWeapons = new bool[weapons.Length];
+
+            if (unlockedWeapons != null)
+            {
+                System.Array.Copy(
+                    unlockedWeapons, newUnlockedWeapons,
+                    Mathf.Min(unlockedWeapons.Length,
+                        newUnlockedWeapons.Length));
+            }
+            unlockedWeapons = newUnlockedWeapons;
+        }
+
+        if (unlockAllWeaponsOnStart)
+        {
+            for (int i = 0; i < weapons.Length; i++)
+            {
+                unlockedWeapons[i] = weapons[i] != null;
+            }
+        }
     }
 
     public void EquipWeapon(int index)
@@ -91,6 +122,7 @@ public class WeaponManager : MonoBehaviour
     {
         if (index < 0 || index >= unlockedWeapons.Length) return;
         unlockedWeapons[index] = true;
+        RefreshHUD();
     }
 
     public void RefreshHUD()
