@@ -760,9 +760,14 @@ MonoBehaviour:
   - {fileID: 1823397742}
   unlockedWeapons: 00y
   currentWeapon: 0
-  characterAnimator: {fileID: 0}
-  defaultController: {fileID: 0}
-  weaponOverrideControllers: []
+  unlockAllWeaponsOnStart: 1
+  characterAnimator: {fileID: 521451383}
+  defaultController: {fileID: 9100000, guid: d1e7f6291a19844e4a5aee82b6619b11, type: 2}
+  weaponOverrideControllers:
+  - {fileID: 0}
+  - {fileID: 22100000, guid: 1f707d5056ef2cf4fba7a6cf17157c37, type: 2}
+  - {fileID: 22100000, guid: 9cbc831e1ce78824bb00708a907032f7, type: 2}
+  - {fileID: 0}
   weaponImage:
   - {fileID: -3753825769889500098, guid: 5830ee5e00f518f47b5f204e5a3dced3, type: 3}
   - {fileID: 6424711565957417470, guid: 42e5074a8752b9d4c8327252bf384cee, type: 3}
@@ -1581,6 +1586,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: DashStaff
       objectReference: {fileID: 0}
+    - target: {fileID: 2709032519748421497, guid: 555672d97fb9941459cb1a34c226ee82, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7413670859606942497, guid: 555672d97fb9941459cb1a34c226ee82, type: 3}
       propertyPath: m_LocalPosition.x
       value: 2643.0325
@@ -1621,6 +1630,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8168672234610819455, guid: 555672d97fb9941459cb1a34c226ee82, type: 3}
+      propertyPath: player
+      value: 
+      objectReference: {fileID: 1749677565}
+    - target: {fileID: 8168672234610819455, guid: 555672d97fb9941459cb1a34c226ee82, type: 3}
+      propertyPath: animator
+      value: 
+      objectReference: {fileID: 521451383}
+    - target: {fileID: 8168672234610819455, guid: 555672d97fb9941459cb1a34c226ee82, type: 3}
+      propertyPath: cameraTransform
+      value: 
+      objectReference: {fileID: 1774685851}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
