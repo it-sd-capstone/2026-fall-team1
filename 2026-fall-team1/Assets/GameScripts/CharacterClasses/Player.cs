@@ -56,6 +56,9 @@ public class Player : Character
         if (controller.isGrounded && playerVelocity.y < 0)
         {
             playerVelocity.y = groundedSlopeForce;
+        } else
+        {
+            playerVelocity.y += Physics.gravity.y * Time.deltaTime;
         }
 
         Vector3 inputDirection = new Vector3(moveInput.x, 0f, moveInput.y);
@@ -79,6 +82,8 @@ public class Player : Character
             camRight.Normalize();
 
             Vector3 moveDirection = (camForward * inputDirection.z) + (camRight * inputDirection.x);
+            playerVelocity.x = moveDirection.x * speed;
+            playerVelocity.z = moveDirection.z * speed;
 
             if (moveDirection.sqrMagnitude > 0.001f)
             {
@@ -89,12 +94,13 @@ public class Player : Character
                     playerTurnSpeed * Time.deltaTime
                     );
             }
-
-            controller.Move(moveDirection * speed * Time.deltaTime);
+        } else
+        {
+            playerVelocity.x = 0f;
+            playerVelocity.z = 0f;
         }
 
-        playerVelocity.y += Physics.gravity.y * Time.deltaTime;
-        controller.Move(playerVelocity * Time.deltaTime);
+            controller.Move(playerVelocity * Time.deltaTime);
 
         if (animator != null)
         {
