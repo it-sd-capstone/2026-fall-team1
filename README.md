@@ -23,29 +23,31 @@ Usage
 1) Open the project in Unity.
 2) Press the Play button in the editor
 
-Controls - Gamepad
-Move - Left Stick
-Jump - Right Shoulder
-Look Around - D-pad
-Attack/Use Item - Right Stick
-Center Camera Behind Player - Left Shoulder
-Equip Item 1 - North Face Button (Xbox: Y, Nintendo: X, PlayStation: Triangle)
-Equip Item 2 - West Face Button (Xbox: X, Nintendo: Y, PlayStation: Square)
-Equip Item 3 - East Face Button (Xbox: B, Nintendo: A, PlayStation: Circle)
-Equip Item 4 - South Face Button (Xbox: A, Nintendo: B, PlayStation: X)
-Pause - Start Button
+Controls - Gamepad 
+1) Move - Left Stick
+2) Jump - Right Shoulder
+3) Look Around - D-pad
+4) Attack/Use Item - Right Stick
+5) Center Camera Behind Player - Left Shoulder
+6) Equip Item 1 - North Face Button (Xbox: Y, Nintendo: X, PlayStation: Triangle)
+7) Equip Item 2 - West Face Button (Xbox: X, Nintendo: Y, PlayStation: Square)
+8) Equip Item 3 - East Face Button (Xbox: B, Nintendo: A, PlayStation: Circle)
+9) Equip Item 4 - South Face Button (Xbox: A, Nintendo: B, PlayStation: X)
+10) Pause - Start Button
 
 Controls - Keyboard
+
 ** NOTE: Both Move and Attack Controls work like movement on a lever-less fighting controller. Multiple buttons can be pressed to simulate 8 directional movement/attacks, opposite button presses will result in a neutral position for movenemt (i.e. Holding A and D at the same time will result in no movement). **
-Move - WASD
-Jump - Spacebar
-Look Around - Arrow Keys
-Attack/Use Item - IJKL
-Center Camera Behind Player - Shift 
-Equip Item 1 - 1 (keyboard)
-Equip Item 2 - 2 (keyboard)
-Equip Item 3 - 3 (keyboard)
-Equip Item 4 - 4 (keyboard)
-Pause - Escape 
-Use Wind Staff - T
+
+1) Move - WASD
+2) Jump - Spacebar
+3) Look Around - Arrow Keys
+4) Attack/Use Item - IJKL
+5) Center Camera Behind Player - Shift
+6) Equip Item 1 - 1 (keyboard)
+7) Equip Item 2 - 2 (keyboard)
+8) Equip Item 3 - 3 (keyboard)
+9) Equip Item 4 - 4 (keyboard)
+10) Pause - Escape
+11) Use Wind Staff - T
 
