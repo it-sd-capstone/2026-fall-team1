@@ -137,7 +137,7 @@ public class Enemy : Character
         transform.position = Vector3.MoveTowards( transform.position, target.position, speed * Time.deltaTime);
 
         // Check if at the waypoint
-        if (Vector3.Distance(transform.position, target.position) < 0.1f)
+        if (Vector3.Distance(transform.position, target.position) < 0.5f)
         {
             waitTimer += Time.deltaTime;
             if (waitTimer >= waitTime)
