@@ -19,7 +19,11 @@ public class WeaponManager : MonoBehaviour
     public Sprite[] weaponImage;
     public ActiveInventoryHUD activeInventoryHUD;
 
-    private void Awake() { InitializeUnlockedWeapons(); }
+    private const int WeaponSlotCount = 4;
+    private int[] slotToWeapon;
+
+
+    private void Awake() { InitializeUnlockedWeapons(); InitializeWeaponSlots(); }
 
     private void Start()
     {
@@ -54,11 +58,59 @@ public class WeaponManager : MonoBehaviour
         }
     }
 
+    private void InitializeWeaponSlots()
+    {
+        slotToWeapon = new int[WeaponSlotCount];
+        for (int i = 0; i < slotToWeapon.Length; i++) { slotToWeapon[i] = i; }
+    }
+
+    public int GetWeaponForSlot(int slotIndex)
+    {
+        if (slotToWeapon == null || slotIndex < 0 || slotIndex >= slotToWeapon.Length)
+        { return -1; }
+        return slotToWeapon[slotIndex];
+    }
+
+    public void EquipSlot(int slotIndex)
+    {
+        int weaponIndex = GetWeaponForSlot(slotIndex);
+        if (weaponIndex < 0) return;
+        EquipWeapon(weaponIndex);
+    }
+
+    public void SwapWeaponSlots(int firstSlot, int secondSlot)
+    {
+        if (slotToWeapon == null) return;
+
+        if (firstSlot < 0 || firstSlot >= slotToWeapon.Length ||
+            secondSlot < 0 || secondSlot >= slotToWeapon.Length)
+        { return; }
+
+        if (firstSlot == secondSlot) return;
+
+        int temporaryWeapon = slotToWeapon[firstSlot];
+        slotToWeapon[firstSlot] = slotToWeapon[secondSlot];
+        slotToWeapon[secondSlot] = temporaryWeapon;
+
+        RefreshHUD();
+    }
+
+    public void ResetWeaponSlots()
+    {
+        InitializeWeaponSlots();
+        RefreshHUD();
+    }
+
     public void EquipWeapon(int index)
     {
+        if (weapons == null) return;
+
         if (index < 0 || index >= weapons.Length) { return; }
         if (weapons[index] == null) { return; }
-        if (index >= unlockedWeapons.Length || !unlockedWeapons[index]) { return; }
+        if (unlockedWeapons == null ||
+            index >= unlockedWeapons.Length ||
+            !unlockedWeapons[index])
+        { return; }
 
         for (int i = 0; i < weapons.Length; i++)
         {
@@ -113,14 +165,14 @@ public class WeaponManager : MonoBehaviour
     public GameObject GetCurrentWeapon()
     {
         if (currentWeapon < 0 || currentWeapon >= weapons.Length)
-            return null;
+        { return null; }
 
         return weapons[currentWeapon];
     }
 
     public void UnlockWeapon(int index)
     {
-        if (index < 0 || index >= unlockedWeapons.Length) return;
+        if (index < 0 || index >= unlockedWeapons.Length) { return; }
         unlockedWeapons[index] = true;
         RefreshHUD();
     }
