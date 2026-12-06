@@ -34,7 +34,7 @@ public class ActiveInventoryHUD : MonoBehaviour
                 weaponIndex < weaponManager.weaponImage.Length &&
                 weaponManager.unlockedWeapons[weaponIndex] &&
                 weaponManager.weaponImage[weaponIndex] != null;
-            if (weaponImages[i] == null)
+            if (weaponImages[i] != null)
             {
                 weaponImages[i].enabled = available;
 
