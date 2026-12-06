@@ -133,19 +133,19 @@ public class Player : Character
 
     public void OnEquip1()
     {
-        weaponManager.EquipWeapon(0);
+        weaponManager.EquipSlot(0);
     }
     public void OnEquip2()
     {
-        weaponManager.EquipWeapon(1);
+        weaponManager.EquipSlot(1);
     }
     public void OnEquip3()
     {
-        weaponManager.EquipWeapon(2);
+        weaponManager.EquipSlot(2);
     }
     public void OnEquip4()
     {
-        weaponManager.EquipWeapon(3);
+        weaponManager.EquipSlot(3);
     }
 
     public void DoubleJump() { }
