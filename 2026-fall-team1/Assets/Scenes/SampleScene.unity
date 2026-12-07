@@ -5868,6 +5868,10 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6547149792058636490, guid: e7387cac951d35347be4082e116545b8, type: 3}
+      propertyPath: animator
+      value: 
+      objectReference: {fileID: 521451383}
+    - target: {fileID: 6547149792058636490, guid: e7387cac951d35347be4082e116545b8, type: 3}
       propertyPath: characterController
       value: 
       objectReference: {fileID: 1749677573}
@@ -6029,6 +6033,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8354044318946557656, guid: c7136e4a2f7c2374d9409aac4703d8b9, type: 3}
+      propertyPath: animator
+      value: 
+      objectReference: {fileID: 521451383}
     - target: {fileID: 8354044318946557656, guid: c7136e4a2f7c2374d9409aac4703d8b9, type: 3}
       propertyPath: ItemHolder
       value: 
