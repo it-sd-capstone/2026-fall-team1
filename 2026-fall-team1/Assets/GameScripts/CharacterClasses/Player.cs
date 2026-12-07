@@ -53,6 +53,7 @@ public class Player : Character
 
     void Update()
     {
+        if (Time.timeScale == 0f) { return; }
         if (controller.isGrounded && playerVelocity.y < 0)
         {
             playerVelocity.y = groundedSlopeForce;
