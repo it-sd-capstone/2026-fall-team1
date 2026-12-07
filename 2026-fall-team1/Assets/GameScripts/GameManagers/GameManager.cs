@@ -7,7 +7,7 @@ public class GameManager : MonoBehaviour
     public void StartGame()
     {
         Time.timeScale = 1f;
-        SceneManager.LoadScene("DesertTemple");
+        SceneManager.LoadScene("Hub");
     }
 
     public void RestartGame()
