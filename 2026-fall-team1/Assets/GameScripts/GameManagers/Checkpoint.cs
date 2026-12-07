@@ -42,6 +42,7 @@ public class Checkpoint : MonoBehaviour
             if (player != null && player.spawnPoint != null)
             {
                 player.spawnPoint.SetPositionAndRotation(targetTransform.position, targetTransform.rotation);
+                
             }
 
             saveManager.SaveAtCheckpoint(targetTransform.position, targetTransform.rotation);
