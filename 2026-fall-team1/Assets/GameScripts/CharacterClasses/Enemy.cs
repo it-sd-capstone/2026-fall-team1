@@ -30,7 +30,7 @@ public class Enemy : Character
     // Patrol
     protected float waitTime = 1f;
     protected int currentIndex;
-    private float waitTimer;
+    protected float waitTimer;
     private float knockbackForce = 5f;
     private GameObject aggroLight;
     
@@ -43,7 +43,13 @@ public class Enemy : Character
         turnSpeed = 10f;
         returnToSpawnTimer = 0f;
         returnToSpawn = false;
-        onPatrol = true;
+        if (patrolPath.Length > 0)
+        {
+            onPatrol = true;
+        } else
+        {
+            onPatrol = false;
+        }
         currentIndex = 0;
         waitTimer = 0f;
         SpawnLocation = new Vector3(transform.position.x, transform.position.y, transform.position.z);
@@ -112,7 +118,10 @@ public class Enemy : Character
         if (transform.position == SpawnLocation) 
         { 
             returnToSpawn = false;
-            onPatrol = true;
+            if (patrolPath.Length > 0)
+            {
+                onPatrol = true;
+            }
             Debug.Log("Enemy made it home");
         }
     }
@@ -134,10 +143,10 @@ public class Enemy : Character
             Quaternion targetRotation = Quaternion.LookRotation(lookDirection);
             transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, turnSpeed * Time.deltaTime);
         }
-        transform.position = Vector3.MoveTowards( transform.position, target.position, speed * Time.deltaTime);
+        //transform.position = Vector3.MoveTowards( transform.position, target.position, speed * Time.deltaTime);
 
         // Check if at the waypoint
-        if (Vector3.Distance(transform.position, target.position) < 0.5f)
+        if (Vector3.Distance(transform.position, target.position) < .5f)
         {
             waitTimer += Time.deltaTime;
             if (waitTimer >= waitTime)
@@ -145,6 +154,9 @@ public class Enemy : Character
                 currentIndex = (currentIndex +1) % patrolPath.Length;
                 waitTimer = 0f;
             }
+        } else
+        {
+            transform.position = Vector3.MoveTowards(transform.position, target.position, speed * Time.deltaTime);
         }
     }
 
