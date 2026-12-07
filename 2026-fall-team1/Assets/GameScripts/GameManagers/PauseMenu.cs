@@ -12,9 +12,13 @@ public class PauseMenu : MonoBehaviour
     [SerializeField] private GameObject fifthButton;
 
     private bool isPaused;
+    private WeaponConfiguration weaponConfiguration;
 
     private void Start()
     {
+        weaponConfiguration = GetComponent<WeaponConfiguration>();
+        if (weaponConfiguration != null) { weaponConfiguration.CloseConfiguration(); }
+
         pauseScreen.SetActive(false);
         isPaused = false;
         Time.timeScale = 1f;
@@ -24,44 +28,28 @@ public class PauseMenu : MonoBehaviour
 
     public void Pause()
     {
+        if (weaponConfiguration != null) { weaponConfiguration.CloseConfiguration(); }
+
         pauseScreen.SetActive(true);
         Time.timeScale = 0f;
         isPaused = true;
 
-        if (EventSystem.current != null && firstButton != null) {
+        if (EventSystem.current != null && firstButton != null)
+        {
             EventSystem.current.SetSelectedGameObject(null);
             EventSystem.current.SetSelectedGameObject(firstButton);
         }
-        if (EventSystem.current != null && secondButton != null)
-        {
-            EventSystem.current.SetSelectedGameObject(null);
-            EventSystem.current.SetSelectedGameObject(secondButton);
-        }
-        if (EventSystem.current != null && thirdButton != null)
-        {
-            EventSystem.current.SetSelectedGameObject(null);
-            EventSystem.current.SetSelectedGameObject(thirdButton);
-        }
-        if (EventSystem.current != null && fourthButton != null)
-        {
-            EventSystem.current.SetSelectedGameObject(null);
-            EventSystem.current.SetSelectedGameObject(fourthButton);
-        }
-        if (EventSystem.current != null && fifthButton != null)
-        {
-            EventSystem.current.SetSelectedGameObject(null);
-            EventSystem.current.SetSelectedGameObject(fifthButton);
-        }
-
     }
 
     public void Resume()
     {
         if (!isPaused) return;
+
+        if (weaponConfiguration != null) { weaponConfiguration.CloseConfiguration(); }
+        
         pauseScreen.SetActive(false);
         Time.timeScale = 1f;
         isPaused = false;
-
     }
 
     public void SaveGame() { if (saveManager != null) saveManager.SaveGame(); }
