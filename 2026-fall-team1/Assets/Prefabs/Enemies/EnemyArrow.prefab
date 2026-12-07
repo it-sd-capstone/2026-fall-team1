@@ -95,6 +95,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b9eb8ec3528e924db70a6e9835258bf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  lifeTime: 2
 --- !u!1001 &560065212883121113
 PrefabInstance:
   m_ObjectHideFlags: 0

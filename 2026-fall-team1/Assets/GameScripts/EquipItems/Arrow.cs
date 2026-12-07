@@ -3,6 +3,7 @@ using UnityEngine;
 public class Arrow : MonoBehaviour
 {
     public float lifeTime = 15f;
+    public float damageMax = 10f;
     private Rigidbody rb;
     private bool hit;
 
@@ -29,7 +30,7 @@ public class Arrow : MonoBehaviour
 
         if (collision.gameObject.TryGetComponent<Enemy>(out Enemy enemy))
         {
-            enemy.AdjustHealth((int)rb.linearVelocity.magnitude);
+            enemy.AdjustHealth(Mathf.Clamp((int)rb.linearVelocity.magnitude, 0, damageMax));
         }
 
         // Freeze physics and stick into whatever was hit (enemy, wall, or ground)

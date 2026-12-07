@@ -3,6 +3,7 @@ using UnityEngine;
 public class EnemyArrow : MonoBehaviour
 {
     public float lifeTime = 15f;
+    public int damageMax = 10;
     private Rigidbody rb;
     private bool hit;
 
@@ -25,11 +26,19 @@ public class EnemyArrow : MonoBehaviour
         if (hit) return;
         hit = true;
 
-        if (collision.gameObject.GetComponent<Player>())
+        if (collision.gameObject.TryGetComponent<Player>(out Player player))
         {
-            collision.gameObject.GetComponent<Player>().AdjustHealth((int)rb.linearVelocity.magnitude);
+            player.AdjustHealth(Mathf.Clamp((int)rb.linearVelocity.magnitude / 5, 0, damageMax));
         }
-        rb.isKinematic = true;
+        if (TryGetComponent<Collider>(out Collider col))
+        {
+            col.enabled = false;
+        }
+
+        if (rb != null)
+        {
+            Destroy(rb);
+        }
         transform.SetParent(collision.transform);
         gameObject.GetComponent<BoxCollider>().enabled = false;
 
