@@ -8634,7 +8634,7 @@ PrefabInstance:
     - target: {fileID: 7842497083484377227, guid: 085e8e5913b2b3640a5c96086cabb1a8, type: 3}
       propertyPath: cameraTransform
       value: 
-      objectReference: {fileID: 1345798317}
+      objectReference: {fileID: 1144528699}
     - target: {fileID: 8964976277258355252, guid: 085e8e5913b2b3640a5c96086cabb1a8, type: 3}
       propertyPath: m_Name
       value: Character
