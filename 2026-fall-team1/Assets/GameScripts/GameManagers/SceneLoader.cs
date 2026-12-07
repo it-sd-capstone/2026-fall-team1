@@ -1,12 +1,18 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.EventSystems;
 
 public class SceneLoader : MonoBehaviour
 {
     [SerializeField] private SaveManager saveManager;
     [SerializeField] private GameObject noSavePopup;
+    [SerializeField] private GameObject popUpOkButton;
+    [SerializeField] private GameObject loadGameButton;
     public void StartGame()
-    { SceneManager.LoadScene("SampleScene"); }
+    {
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("Hub"); 
+    }
 
     public void LoadGame()
     {
@@ -15,12 +21,24 @@ public class SceneLoader : MonoBehaviour
 
         if (saveManager.HasSaveFile())
         {
-            SceneManager.LoadScene("SampleScene");
+            SceneManager.LoadScene("DesertTemple");
         }
-        else { noSavePopup.SetActive(true); }
+        else 
+        { 
+            noSavePopup.SetActive(true); 
+
+            EventSystem.current.SetSelectedGameObject(null);
+            EventSystem.current.SetSelectedGameObject(popUpOkButton);
+        }
     }
 
-    public void ClosePopup() { noSavePopup.SetActive(false); }
+    public void ClosePopup() 
+    { 
+        noSavePopup.SetActive(false); 
+
+        EventSystem.current.SetSelectedGameObject(null) ;
+        EventSystem.current.SetSelectedGameObject(loadGameButton);
+    }
    
 
 }

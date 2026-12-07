@@ -35,6 +35,12 @@ public class SaveManager : MonoBehaviour
     // Checkpoint save using the exact checkpoint spawn transform
     public void SaveAtCheckpoint(Vector3 checkpointPosition, Quaternion checkpointRotation)
     {
+        if (SceneManager.GetActiveScene().name != "DesertTemple")
+        {
+            Debug.Log("Saving only available in Desert Temple.");
+            return;
+        }
+
         if (player == null) { Debug.LogError("Player reference is missing."); return; }
 
         saveData = new SaveData();
