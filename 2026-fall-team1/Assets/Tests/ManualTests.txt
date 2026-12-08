@@ -62,3 +62,39 @@
 ## Expected Results
 *step 2 should spawn the Cylinder mesh in the itemholder
 *step 5 should spawn the WindGust prefab underneath the player, output "Wind Staff was used!!!" into the console, and slowly raise the player upward.
+
+# Enemy Function Test
+
+## Test Steps
+1. Run the EnemyTesting scene through the editor
+2. Approach one of the enemies until it either moves toward you or the AggroLight object turns on
+3. Allow the player character to be hit by an enemy attack
+4. Attack the Enemy using the sword item
+5. Repeat Step 4 until the Enemy dies
+
+## Expected Results
+* Step 2 should result in the enemy becoming aggressive/chasing the player where applicable.
+* Step 3 should display the player's health being adjusted in the console window.
+* Step 4 should display the enemy's health being adjusted in the console window.
+* Step 5 should destroy the enemy game object.
+
+# Input Test
+
+## Test Steps
+1. Run the Hub scene in the editor
+2. Press Space Bar or the Right Shoulder Button
+3. Press W, A, S, D  or forward, left, back, right on a controller's Left Stick
+4. Press an arrow key or left on the directional pad
+5. press I, J, K, L or forward, left, back, right on a controller's Right Stick
+6. Press Shift or Left Bumper on controller
+7. Press 1, 2 or North Face Button, West Face Button on controller
+8. Press Escape or Start on a controller 
+
+## Expected Results
+* Step 2 should result jump
+* Step 3 should move the player
+* Step 4 should move the camera
+* Step 5 should attack in the direction inputed
+* Step 6 should focus the camera where the player is looking
+* Step 7 should swap to the selected items
+* Step 8 should pause the game
